@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition - FitBuddy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">FitBuddy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="workouts.html">Workouts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="nutrition.html">Nutrition</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="challenges.html">Challenges</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item user-not-logged-in">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item user-not-logged-in">
+                        <a class="nav-link" href="signup.html">Sign Up</a>
+                    </li>
+                    <li class="nav-item user-logged-in" style="display: none;">
+                        <a class="nav-link" href="#" id="logout-link">Logout</a>
+                    </li>
+                    <li class="nav-item user-logged-in" style="display: none;">
+                        <a class="nav-link" href="#" id="profile-link">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nutrition Content -->
+    <div class="container mt-5">
+        <h1 class="text-center mb-5">Nutrition Guide</h1>
+        
+        <!-- Calorie Calculator -->
+        <div class="row mb-5">
+            <div class="col-lg-6 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title mb-0">Daily Calorie Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="calorie-calculator">
+                            <div class="mb-3">
+                                <label for="age" class="form-label">Age</label>
+                                <input type="number" class="form-control" id="age" min="15" max="80" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Gender</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="male" value="male" checked>
+                                    <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                                    <label class="form-check-label" for="female">Female</label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="weight" class="form-label">Weight (kg)</label>
+                                <input type="number" class="form-control" id="weight" min="40" max="200" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="height" class="form-label">Height (cm)</label>
+                                <input type="number" class="form-control" id="height" min="140" max="220" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="activity" class="form-label">Activity Level</label>
+                                <select class="form-select" id="activity" required>
+                                    <option value="1.2">Sedentary (little or no exercise)</option>
+                                    <option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
+                                    <option value="1.55" selected>Moderately active (moderate exercise 3-5 days/week)</option>
+                                    <option value="1.725">Very active (hard exercise 6-7 days/week)</option>
+                                    <option value="1.9">Extra active (very hard exercise & physical job)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="goal" class="form-label">Goal</label>
+                                <select class="form-select" id="goal" required>
+                                    <option value="lose">Lose Weight</option>
+                                    <option value="maintain" selected>Maintain Weight</option>
+                                    <option value="gain">Gain Weight</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Calculate</button>
+                        </form>
+                        
+                        <div id="calorie-result" class="mt-4" style="display: none;">
+                            <div class="alert alert-success">
+                                <h4 class="alert-heading">Your Daily Calories</h4>
+                                <p id="calorie-maintenance">Maintenance: <strong>0</strong> calories/day</p>
+                                <p id="calorie-target">Target: <strong>0</strong> calories/day</p>
+                                <hr>
+                                <p class="mb-0">These calculations provide an estimate. Individual needs may vary.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Meal Plans -->
+        <h2 class="text-center mb-4">Healthy Meal Plans</h2>
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="card-title mb-0">Weight Loss Plan</h3>
+                    </div>
+                    <div class="card-body">
+                        <h5>Breakfast</h5>
+                        <ul class="mb-3">
+                            <li>Greek yogurt with berries and a tablespoon of honey</li>
+                            <li>1 slice of whole grain toast</li>
+                            <li>Black coffee or tea</li>
+                        </ul>
+                        
+                        <h5>Lunch</h5>
+                        <ul class="mb-3">
+                            <li>Large salad with grilled chicken</li>
+                            <li>Olive oil and vinegar dressing</li>
+                            <li>1 piece of fruit</li>
+                        </ul>
+                        
+                        <h5>Dinner</h5>
+                        <ul class="mb-3">
+                            <li>Grilled fish or tofu</li>
+                            <li>Steamed vegetables</li>
+                            <li>1/2 cup brown rice</li>
+                        </ul>
+                        
+                        <h5>Snacks</h5>
+                        <ul>
+                            <li>Apple with 1 tablespoon almond butter</li>
+                            <li>Carrot sticks with hummus</li>
+                        </ul>
+                        
+                        <button class="btn btn-success mt-3 save-meal-plan" data-plan="Weight Loss Plan">Save Plan</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                        <h3 class="card-title mb-0">Balanced Plan</h3>
+                    </div>
+                    <div class="card-body">
+                        <h5>Breakfast</h5>
+                        <ul class="mb-3">
+                            <li>2 eggs with vegetables</li>
+                            <li>1 slice of whole grain toast</li>
+                            <li>1/2 avocado</li>
+                        </ul>
+                        
+                        <h5>Lunch</h5>
+                        <ul class="mb-3">
+                            <li>Turkey and vegetable wrap</li>
+                            <li>Side salad</li>
+                            <li>1 piece of fruit</li>
+                        </ul>
+                        
+                        <h5>Dinner</h5>
+                        <ul class="mb-3">
+                            <li>Grilled chicken or salmon</li>
+                            <li>Roasted vegetables</li>
+                            <li>1 cup quinoa or sweet potato</li>
+                        </ul>
+                        
+                        <h5>Snacks</h5>
+                        <ul>
+                            <li>Greek yogurt with berries</li>
+                            <li>Handful of mixed nuts</li>
+                        </ul>
+                        
+                        <button class="btn btn-info mt-3 save-meal-plan" data-plan="Balanced Plan">Save Plan</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="card-title mb-0">Muscle Gain Plan</h3>
+                    </div>
+                    <div class="card-body">
+                        <h5>Breakfast</h5>
+                        <ul class="mb-3">
+                            <li>3-egg omelet with vegetables and cheese</li>
+                            <li>2 slices of whole grain toast</li>
+                            <li>1 cup of oatmeal with fruit and nuts</li>
+                        </ul>
+                        
+                        <h5>Lunch</h5>
+                        <ul class="mb-3">
+                            <li>Chicken or tuna sandwich on whole grain bread</li>
+                            <li>Side salad with olive oil dressing</li>
+                            <li>1 cup of cottage cheese</li>
+                        </ul>
+                        
+                        <h5>Dinner</h5>
+                        <ul class="mb-3">
+                            <li>8oz lean steak or 2 chicken breasts</li>
+                            <li>Large portion of vegetables</li>
+                            <li>1 cup brown rice or sweet potato</li>
+                        </ul>
+                        
+                        <h5>Snacks</h5>
+                        <ul>
+                            <li>Protein shake with banana</li>
+                            <li>Trail mix with dried fruits and nuts</li>
+                        </ul>
+                        
+                        <button class="btn btn-warning mt-3 save-meal-plan" data-plan="Muscle Gain Plan">Save Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saved Meal Plans Section -->
+        <div class="mt-5 mb-5">
+            <h2 class="mb-4">Your Saved Meal Plans</h2>
+            <div id="saved-meal-plans-container" class="row">
+                <div class="col-12 text-center user-not-logged-in">
+                    <p>Please <a href="login.html">log in</a> to save and view your meal plans.</p>
+                </div>
+                <div class="col-12 user-logged-in" style="display: none;">
+                    <div id="no-saved-meal-plans" class="alert alert-info">
+                        You haven't saved any meal plans yet. Browse the plans above!
+                    </div>
+                    <div id="saved-meal-plans-list" class="row">
+                        <!-- Saved meal plans will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>© 2023 FitBuddy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./auth.js"></script>
+    <script src="./nutrition.js"></script>
+</body>
+</html>

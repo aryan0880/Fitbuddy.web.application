@@ -1,0 +1,114 @@
+/* General Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Login and Signup Styles */
+.login-section, .signup-section {
+  flex: 1;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  color: white;
+  padding: 80px 0;
+  margin-bottom: 30px;
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Features Section */
+.feature-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+/* BMI Calculator Styles */
+.bmi-calculator {
+  background-color: #f8f9fa;
+  padding: 60px 0;
+}
+
+.bmi-scale {
+  position: relative;
+  height: 30px;
+  margin: 20px 0;
+}
+
+.bmi-range {
+  display: flex;
+  width: 100%;
+  height: 20px;
+}
+
+.range {
+  flex: 1;
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 2px 0;
+  color: white;
+}
+
+.underweight {
+  background-color: #17a2b8;
+}
+
+.normal {
+  background-color: #28a745;
+}
+
+.overweight {
+  background-color: #ffc107;
+}
+
+.obese {
+  background-color: #dc3545;
+}
+
+.pointer {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #333;
+  bottom: 0;
+  transform: translateX(-50%);
+  transition: left 0.5s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+  
+  .feature-card {
+    margin-bottom: 20px;
+  }
+}

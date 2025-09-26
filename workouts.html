@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workouts - FitBuddy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">FitBuddy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="workouts.html">Workouts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="nutrition.html">Nutrition</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="challenges.html">Challenges</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item user-not-logged-in">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item user-not-logged-in">
+                        <a class="nav-link" href="signup.html">Sign Up</a>
+                    </li>
+                    <li class="nav-item user-logged-in" style="display: none;">
+                        <a class="nav-link" href="#" id="logout-link">Logout</a>
+                    </li>
+                    <li class="nav-item user-logged-in" style="display: none;">
+                        <a class="nav-link" href="#" id="profile-link">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Workouts Header -->
+    <div class="container mt-5">
+        <h1 class="text-center mb-5">Workout Programs</h1>
+        
+        <!-- Workout Categories -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card workout-card">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">Beginner</h3>
+                        <p class="card-text">Perfect for those just starting their fitness journey</p>
+                        <button class="btn btn-primary" onclick="showWorkouts('beginner')">View Workouts</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card workout-card">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">Intermediate</h3>
+                        <p class="card-text">For those with some fitness experience looking to level up</p>
+                        <button class="btn btn-primary" onclick="showWorkouts('intermediate')">View Workouts</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card workout-card">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">Advanced</h3>
+                        <p class="card-text">Challenging workouts for experienced fitness enthusiasts</p>
+                        <button class="btn btn-primary" onclick="showWorkouts('advanced')">View Workouts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Workout Lists (Hidden by default) -->
+        <div id="beginner-workouts" class="workout-list" style="display: none;">
+            <h2 class="mb-4">Beginner Workouts</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Full Body Basics</h4>
+                            <p class="card-text">A simple full-body workout to build foundational strength.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item">Bodyweight Squats: 3 sets x 10 reps</li>
+                                <li class="list-group-item">Push-ups (or knee push-ups): 3 sets x 8 reps</li>
+                                <li class="list-group-item">Plank: 3 sets x 20 seconds</li>
+                                <li class="list-group-item">Walking Lunges: 2 sets x 10 steps each leg</li>
+                                <li class="list-group-item">Glute Bridges: 3 sets x 12 reps</li>
+                            </ul>
+                            <button class="btn btn-success save-workout" data-workout="Full Body Basics">Save Workout</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Cardio Starter</h4>
+                            <p class="card-text">A beginner-friendly cardio workout to build endurance.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item">Jumping Jacks: 3 sets x 30 seconds</li>
+                                <li class="list-group-item">High Knees: 3 sets x 30 seconds</li>
+                                <li class="list-group-item">Butt Kicks: 3 sets x 30 seconds</li>
+                                <li class="list-group-item">Mountain Climbers: 3 sets x 20 seconds</li>
+                                <li class="list-group-item">Marching in Place: 3 sets x 45 seconds</li>
+                            </ul>
+                            <button class="btn btn-success save-workout" data-workout="Cardio Starter">Save Workout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="intermediate-workouts" class="workout-list" style="display: none;">
+            <h2 class="mb-4">Intermediate Workouts</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Upper Body Focus</h4>
+                            <p class="card-text">Target your upper body with this comprehensive workout.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item">Push-ups: 4 sets x 12 reps</li>
+                                <li class="list-group-item">Dumbbell Rows: 3 sets x 10 reps each arm</li>
+                                <li class="list-group-item">Shoulder Press: 3 sets x 10 reps</li>
+                                <li class="list-group-item">Tricep Dips: 3 sets x 12 reps</li>
+                                <li class="list-group-item">Bicep Curls: 3 sets x 12 reps</li>
+                            </ul>
+                            <button class="btn btn-success save-workout" data-workout="Upper Body Focus">Save Workout</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Lower Body Blast</h4>
+                            <p class="card-text">Strengthen your legs and glutes with this targeted workout.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item">Squats: 4 sets x 15 reps</li>
+                                <li class="list-group-item">Lunges: 3 sets x 12 reps each leg</li>
+                                <li class="list-group-item">Romanian Deadlifts: 3 sets x 12 reps</li>
+                                <li class="list-group-item">Calf Raises: 3 sets x 20 reps</li>
+                                <li class="list-group-item">Glute Bridges: 3 sets x 15 reps</li>
+                            </ul>
+                            <button class="btn btn-success save-workout" data-workout="Lower Body Blast">Save Workout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="advanced-workouts" class="workout-list" style="display: none;">
+            <h2 class="mb-4">Advanced Workouts</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">HIIT Challenge</h4>
+                            <p class="card-text">High-intensity interval training for maximum calorie burn.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item">Burpees: 45 seconds work, 15 seconds rest x 5 rounds</li>
+                                <li class="list-group-item">Jump Squats: 45 seconds work, 15 seconds rest x 5 rounds</li>
+                                <li class="list-group-item">Mountain Climbers: 45 seconds work, 15 seconds rest x 5 rounds</li>
+                                <li class="list-group-item">Plank Jacks: 45 seconds work, 15 seconds rest x 5 rounds</li>
+                                <li class="list-group-item">High Knees: 45 seconds work, 15 seconds rest x 5 rounds</li>
+                            </ul>
+                            <button class="btn btn-success save-workout" data-workout="HIIT Challenge">Save Workout</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Strength Builder</h4>
+                            <p class="card-text">Build serious strength with this challenging workout.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item">Deadlifts: 5 sets x 5 reps</li>
+                                <li class="list-group-item">Bench Press: 5 sets x 5 reps</li>
+                                <li class="list-group-item">Pull-ups: 4 sets x 8 reps</li>
+                                <li class="list-group-item">Overhead Press: 4 sets x 6 reps</li>
+                                <li class="list-group-item">Barbell Rows: 4 sets x 8 reps</li>
+                            </ul>
+                            <button class="btn btn-success save-workout" data-workout="Strength Builder">Save Workout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saved Workouts Section -->
+        <div class="mt-5 mb-5 saved-workouts-section">
+            <h2 class="mb-4">Your Saved Workouts</h2>
+            <div id="saved-workouts-container" class="row">
+                <div class="col-12 text-center user-not-logged-in">
+                    <p>Please <a href="login.html">log in</a> to save and view your workouts.</p>
+                </div>
+                <div class="col-12 user-logged-in" style="display: none;">
+                    <div id="no-saved-workouts" class="alert alert-info">
+                        You haven't saved any workouts yet. Browse the categories above to find workouts!
+                    </div>
+                    <div id="saved-workouts-list" class="row">
+                        <!-- Saved workouts will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>© 2023 FitBuddy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./auth.js"></script>
+    <script src="./workouts.js"></script>
+</body>
+</html>
